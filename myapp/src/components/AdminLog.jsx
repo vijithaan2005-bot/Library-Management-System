@@ -18,7 +18,7 @@ function AdminLog() {
 
         try {
             const res = await axios.post(
-                'http://localhost:5000/api/admin/adLogin',
+                'https://library-management-system-3u0g.onrender.com/api/admin/adLogin',
                 { email, password }
             );
 

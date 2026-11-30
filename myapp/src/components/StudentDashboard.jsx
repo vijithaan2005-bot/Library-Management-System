@@ -74,7 +74,7 @@ function StudentDashboard() {
   try {
 
    const res = await axios.get(
-    'http://localhost:5000/api/book',
+    'https://library-management-system-3u0g.onrender.com/api/book',
     {
      headers: {
       Authorization:
@@ -124,7 +124,7 @@ function StudentDashboard() {
    const res =
     await axios.get(
 
-     `http://localhost:5000/api/trans/${student.id}`,
+     `https://library-management-system-3u0g.onrender.com/api/trans/${student.id}`,
 
      {
       headers: {
@@ -196,7 +196,7 @@ function StudentDashboard() {
    const res =
     await axios.post(
 
-     'http://localhost:5000/api/trans/issue',
+     'https://library-management-system-3u0g.onrender.com/api/trans/issue',
 
      {
       bookId: bookId,
@@ -252,7 +252,7 @@ setTimeout(() => {
     try {
 
         const res = await axios.post(
-            'http://localhost:5000/api/trans/undo-issue',
+            'https://library-management-system-3u0g.onrender.com/api/trans/undo-issue',
             {
                 transactionId: undoTransaction._id
             },
@@ -472,7 +472,7 @@ setTimeout(() => {
           className="book-image"
           src={
            book.image
-            ? `http://localhost:5000${book.image}`
+            ? `https://library-management-system-3u0g.onrender.com${book.image}`
             : '/images/default-book.jpg'
           }
           alt={book.title}

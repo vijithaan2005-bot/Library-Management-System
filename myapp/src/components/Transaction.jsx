@@ -31,7 +31,7 @@ function Transaction() {
                 localStorage.getItem('token');
 
             const res = await axios.get(
-                'http://localhost:5000/api/trans',
+                'https://library-management-system-3u0g.onrender.com/api/trans',
                 {
                     headers: {
                         Authorization:
@@ -108,7 +108,7 @@ function Transaction() {
 
             const res = await axios.post(
 
-                'http://localhost:5000/api/trans/issue',
+                'https://library-management-system-3u0g.onrender.com/api/trans/issue',
 
                 {
                     bookId,
@@ -174,7 +174,7 @@ function Transaction() {
 
             const res = await axios.post(
 
-                'http://localhost:5000/api/trans/return',
+                'https://library-management-system-3u0g.onrender.com/api/trans/return',
 
                 {
                     transactionId
@@ -233,7 +233,7 @@ function Transaction() {
 
             const res = await axios.post(
 
-                'http://localhost:5000/api/trans/undo-return',
+                'https://library-management-system-3u0g.onrender.com/api/trans/undo-return',
 
                 {
                     transactionId

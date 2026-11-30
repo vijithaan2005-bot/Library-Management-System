@@ -28,7 +28,7 @@ function Book() {
         }
 
         const res = await axios.get(
-            'http://localhost:5000/api/book',
+            'https://library-management-system-3u0g.onrender.com/api/book',
             {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -130,7 +130,7 @@ function Book() {
             }
 
 
-            const res = await axios.post('http://localhost:5000/api/book/add',formData, {
+            const res = await axios.post('https://library-management-system-3u0g.onrender.com/api/book/add',formData, {
                     headers: { Authorization: `Bearer ${token}`}
                 }
             );
@@ -226,7 +226,7 @@ function Book() {
 
             const res = await axios.delete(
 
-                `http://localhost:5000/api/book/${id}`,
+                `https://library-management-system-3u0g.onrender.com/api/book/${id}`,
 
                 {
                     headers: {
@@ -579,7 +579,7 @@ function Book() {
                                                     'http'
                                                 )
                                                     ? book.image
-                                                    : `http://localhost:5000${book.image}`
+                                                    : `https://library-management-system-3u0g.onrender.com${book.image}`
                                             }
                                             alt={
                                                 book.title

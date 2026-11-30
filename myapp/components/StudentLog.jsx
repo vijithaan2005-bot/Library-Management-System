@@ -22,7 +22,7 @@ function StudentLog() {
         try {
 
             const res = await axios.post(
-                'http://localhost:5000/api/student/stLogin',
+                'https://library-management-system-3u0g.onrender.com/api/student/stLogin',
                 {
                     email,
                     password

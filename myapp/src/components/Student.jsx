@@ -25,7 +25,7 @@ function Student() {
                 localStorage.getItem('token');
 
             const res = await axios.get(
-                'http://localhost:5000/api/student',
+                'https://library-management-system-3u0g.onrender.com/api/student',
                 {
                     headers: {
                         Authorization:
@@ -120,7 +120,7 @@ function Student() {
 
             const res = await axios.delete(
 
-                `http://localhost:5000/api/student/${id}`,
+                `https://library-management-system-3u0g.onrender.com/api/student/${id}`,
 
                 {
                     headers: {
@@ -178,7 +178,7 @@ function Student() {
 
             const res = await axios.post(
 
-                'http://localhost:5000/api/student/restore',
+                'https://library-management-system-3u0g.onrender.com/api/student/restore',
 
                 {},
 
