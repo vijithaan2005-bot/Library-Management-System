@@ -371,28 +371,15 @@ function Book() {
                             <option value="Love">
                                  Love
                             </option>
-
-                            
-
                             <option value="Fiction">
                                  Fiction
                             </option>
-
                             <option value="Comedy">
                                  Comedy
                             </option>
-
-                            
-
-                           
-
-                          
                             <option value="Thriller">
                                 Ghost
                             </option>
-
-                            
-
                             <option value="Adventure">
                                  Adventure
                             </option>

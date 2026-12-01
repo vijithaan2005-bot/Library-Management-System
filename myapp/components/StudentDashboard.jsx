@@ -23,11 +23,8 @@ function StudentDashboard() {
   'Love',
   'Comedy',
   'Romantic',
-  
   'Adventure',
-  ' Horror',
-  'Thriller',
-  'Mystery',
+  ' Ghost',
   ' Fiction',
  ];
 
