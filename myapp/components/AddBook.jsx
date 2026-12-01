@@ -155,9 +155,7 @@ function AddBook() {
                                 Love
                             </option>
 
-                            <option value="Romantic">
-                                Romantic
-                            </option>
+                            
 
                             <option value="Fiction">
                                 Fiction
@@ -167,9 +165,6 @@ function AddBook() {
                                 Comedy
                             </option>
 
-                            <option value="Story">
-                                Story
-                            </option>
 
                             <option value="Mystery">
                                 Mystery
@@ -183,9 +178,7 @@ function AddBook() {
                                 Thriller
                             </option>
 
-                            <option value="Horror">
-                                Horror
-                            </option>
+                            
 
                             <option value="Adventure">
                                 Adventure
