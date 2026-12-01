@@ -166,16 +166,12 @@ function AddBook() {
                             </option>
 
 
-                            <option value="Mystery">
-                                Mystery
-                            </option>
+                           
 
-                            <option value="Fantasy">
-                                Fantasy
-                            </option>
+                            
 
                             <option value="Thriller">
-                                Thriller
+                                Ghost
                             </option>
 
                             

@@ -23,12 +23,12 @@ function StudentDashboard() {
   'Love',
   'Comedy',
   'Romantic',
-  'Story',
+  
   'Adventure',
   ' Horror',
   'Thriller',
   'Mystery',
-  ' Fantasy',
+  ' Fiction',
  ];
 
  const studentData =

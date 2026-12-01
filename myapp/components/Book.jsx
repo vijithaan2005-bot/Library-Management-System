@@ -384,16 +384,11 @@ function Book() {
 
                             
 
-                            <option value="Mystery">
-                                 Mystery
-                            </option>
+                           
 
-                            <option value="Fantasy">
-                                 Fantasy
-                            </option>
-
+                          
                             <option value="Thriller">
-                                 Thriller
+                                Ghost
                             </option>
 
                             
