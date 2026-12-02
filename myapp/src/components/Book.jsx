@@ -1,12 +1,14 @@
+
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import './Book.css';
-import  { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom';
 
 function Book() {
 
     const [books, setBooks] = useState([]);
-    const navigate=useNavigate('')
+    const navigate = useNavigate();
+
     const [title, setTitle] = useState('');
     const [author, setAuthor] = useState('');
     const [category, setCategory] = useState('');
@@ -16,51 +18,53 @@ function Book() {
     const [message, setMessage] = useState('');
     const [error, setError] = useState('');
 
-  
+    const BACKEND_URL =
+        'https://library-management-system-3u0g.onrender.com';
 
+    // Get all books
     const getBooks = async () => {
-    try {
-        const token = localStorage.getItem('token');
 
-        if (!token) {
-            setError('Please login as admin');
-            return;
-        }
+        try {
 
-        const res = await axios.get(
-            'https://library-management-system-3u0g.onrender.com/api/book',
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
+            const token = localStorage.getItem('token');
+
+            if (!token) {
+                setError('Please login as admin');
+                return;
             }
-        );
 
-        console.log('BOOK RESPONSE:', res.data);
+            const res = await axios.get(
+                `${BACKEND_URL}/api/book`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
 
-        setBooks(res.data.books || res.data);
+            console.log('BOOK RESPONSE:', res.data);
 
-    } catch (err) {
-        console.log(
-            'GET BOOK ERROR:',
-            err.response?.data || err
-        );
+            setBooks(res.data.books || res.data);
 
-        setError(
-            err.response?.data?.message ||
-            'Failed to get books'
-        );
-    }
-};
+        } catch (err) {
 
+            console.log(
+                'GET BOOK ERROR:',
+                err.response?.data || err
+            );
 
+            setError(
+                err.response?.data?.message ||
+                'Failed to get books'
+            );
+        }
+    };
 
     useEffect(() => {
         getBooks();
     }, []);
 
-
-
+    // Handle image selection
     const handleImageChange = (e) => {
 
         const file = e.target.files[0];
@@ -70,7 +74,21 @@ function Book() {
         }
     };
 
+    // Build correct image URL
+    const getImageUrl = (imagePath) => {
 
+        if (!imagePath) {
+            return '/images/books.png';
+        }
+
+        if (imagePath.startsWith('http')) {
+            return imagePath;
+        }
+
+        return `${BACKEND_URL}${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
+    };
+
+    // Add book
     const addBook = async (e) => {
 
         e.preventDefault();
@@ -80,75 +98,41 @@ function Book() {
 
         try {
 
-            const token =localStorage.getItem('token');
+            const token = localStorage.getItem('token');
 
             if (!token) {
-
-                setError(
-                    'Please login as admin'
-                );
-
+                setError('Please login as admin');
                 return;
             }
 
-
-
             const formData = new FormData();
 
-            formData.append(
-                'title',
-                title
-            );
-
-            formData.append(
-                'author',
-                author
-            );
-
-            formData.append(
-                'category',
-                category
-            );
-
-            formData.append(
-                'quantity',
-                Number(quantity)
-            );
-
-            formData.append(
-                'availableQuantity',
-                Number(quantity)
-            );
-
+            formData.append('title', title);
+            formData.append('author', author);
+            formData.append('category', category);
+            formData.append('quantity', Number(quantity));
+            formData.append('availableQuantity', Number(quantity));
 
             if (image) {
-
-                formData.append(
-                    'image',
-                    image
-                );
+                formData.append('image', image);
             }
 
-
-            const res = await axios.post('https://library-management-system-3u0g.onrender.com/api/book/add',formData, {
-                    headers: { Authorization: `Bearer ${token}`}
+            const res = await axios.post(
+                `${BACKEND_URL}/api/book/add`,
+                formData,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
                 }
             );
 
-
-            console.log(
-                'ADD BOOK RESPONSE:',
-                res.data
-            );
-
+            console.log('ADD BOOK RESPONSE:', res.data);
 
             setMessage(
                 res.data.message ||
                 'Book added successfully'
             );
-
-
-          
 
             setTitle('');
             setAuthor('');
@@ -156,23 +140,13 @@ function Book() {
             setQuantity('');
             setImage(null);
 
-
-      
-
-            const fileInput =
-                document.getElementById(
-                    'book-image'
-                );
+            const fileInput = document.getElementById('book-image');
 
             if (fileInput) {
                 fileInput.value = '';
             }
 
-
-   
-
-            getBooks();
-
+            await getBooks();
 
         } catch (err) {
 
@@ -181,7 +155,6 @@ function Book() {
                 err.response?.data || err
             );
 
-
             setError(
                 err.response?.data?.message ||
                 'Failed to add book'
@@ -189,72 +162,46 @@ function Book() {
         }
     };
 
-
-
-
+    // Delete book
     const deleteBook = async (id) => {
 
-        const confirmDelete =
-            window.confirm(
-                'Are you sure you want to delete this book?'
-            );
+        const confirmDelete = window.confirm(
+            'Are you sure you want to delete this book?'
+        );
 
         if (!confirmDelete) {
             return;
         }
-
 
         try {
 
             setMessage('');
             setError('');
 
-
-            const token =
-                localStorage.getItem('token');
-
+            const token = localStorage.getItem('token');
 
             if (!token) {
-
-                setError(
-                    'Please login as admin'
-                );
-
+                setError('Please login as admin');
                 return;
             }
 
-
             const res = await axios.delete(
-
-                `https://library-management-system-3u0g.onrender.com/api/book/${id}`,
-
+                `${BACKEND_URL}/api/book/${id}`,
                 {
                     headers: {
-
-                        Authorization:
-                            `Bearer ${token}`
-
+                        Authorization: `Bearer ${token}`
                     }
                 }
             );
 
-
-            console.log(
-                'DELETE RESPONSE:',
-                res.data
-            );
-
+            console.log('DELETE RESPONSE:', res.data);
 
             setMessage(
                 res.data.message ||
                 'Book deleted successfully'
             );
 
-
-           
-
-            getBooks();
-
+            await getBooks();
 
         } catch (err) {
 
@@ -263,7 +210,6 @@ function Book() {
                 err.response?.data || err
             );
 
-
             setError(
                 err.response?.data?.message ||
                 'Failed to delete book'
@@ -271,21 +217,15 @@ function Book() {
         }
     };
 
-
     return (
 
         <div className="book-page">
 
-
-           
-
-
+            {/* Add Book Section */}
 
             <div className="add-book-card">
 
                 <div className="section-title">
-
-                    
 
                     <div>
 
@@ -302,11 +242,11 @@ function Book() {
 
                 </div>
 
-
                 <form
                     onSubmit={addBook}
                     className="book-form"
                 >
+
                     <div className="form-group">
 
                         <label>
@@ -318,15 +258,12 @@ function Book() {
                             placeholder="Enter book title"
                             value={title}
                             onChange={(e) =>
-                                setTitle(
-                                    e.target.value
-                                )
+                                setTitle(e.target.value)
                             }
                             required
                         />
 
                     </div>
-
 
                     <div className="form-group">
 
@@ -339,9 +276,7 @@ function Book() {
                             placeholder="Enter author name"
                             value={author}
                             onChange={(e) =>
-                                setAuthor(
-                                    e.target.value
-                                )
+                                setAuthor(e.target.value)
                             }
                             required
                         />
@@ -357,9 +292,7 @@ function Book() {
                         <select
                             value={category}
                             onChange={(e) =>
-                                setCategory(
-                                    e.target.value
-                                )
+                                setCategory(e.target.value)
                             }
                             required
                         >
@@ -368,45 +301,16 @@ function Book() {
                                 Select Category
                             </option>
 
-                            <option value="Love">
-                                 Love
-                            </option>
-
-                            <option value="Romantic">
-                                 Romantic
-                            </option>
-
-                            <option value="Fiction">
-                                 Fiction
-                            </option>
-
-                            <option value="Comedy">
-                                 Comedy
-                            </option>
-
-                            <option value="Story">
-                                 Story
-                            </option>
-
-                            <option value="Mystery">
-                                 Mystery
-                            </option>
-
-                            <option value="Fantasy">
-                                 Fantasy
-                            </option>
-
-                            <option value="Thriller">
-                                 Thriller
-                            </option>
-
-                            <option value="Horror">
-                                 Horror
-                            </option>
-
-                            <option value="Adventure">
-                                 Adventure
-                            </option>
+                            <option value="Love">Love</option>
+                            <option value="Romantic">Romantic</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Comedy">Comedy</option>
+                            <option value="Story">Story</option>
+                            <option value="Mystery">Mystery</option>
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Thriller">Thriller</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Adventure">Adventure</option>
 
                         </select>
 
@@ -424,9 +328,7 @@ function Book() {
                             placeholder="Enter quantity"
                             value={quantity}
                             onChange={(e) =>
-                                setQuantity(
-                                    e.target.value
-                                )
+                                setQuantity(e.target.value)
                             }
                             required
                         />
@@ -443,19 +345,15 @@ function Book() {
                             id="book-image"
                             type="file"
                             accept="image/*"
-                            onChange={
-                                handleImageChange
-                            }
+                            onChange={handleImageChange}
                             required
                         />
 
                         <small>
-                            Choose a book image
-                            from your laptop
+                            Choose a book image from your laptop
                         </small>
 
                     </div>
-
 
                     {image && (
 
@@ -466,11 +364,7 @@ function Book() {
                             </p>
 
                             <img
-                                src={
-                                    URL.createObjectURL(
-                                        image
-                                    )
-                                }
+                                src={URL.createObjectURL(image)}
                                 alt="Book Preview"
                             />
 
@@ -478,49 +372,37 @@ function Book() {
 
                     )}
 
-
                     <button
                         type="submit"
                         className="add-book-btn"
                     >
-
                         Add Book
-
                     </button>
 
                 </form>
 
                 {message && (
-
                     <div className="success-message">
-
                         {message}
-
                     </div>
-
                 )}
 
-
                 {error && (
-
                     <div className="error-message">
-
-                         {error}
-
+                        {error}
                     </div>
-
                 )}
 
             </div>
 
-
+            {/* All Books Section */}
 
             <div className="all-books-card">
 
                 <div className="section-title">
 
                     <div className="section-icon">
-                    <img src="/images/books.png" alt="" />
+                        <img src="/images/books.png" alt="" />
                     </div>
 
                     <div>
@@ -530,14 +412,12 @@ function Book() {
                         </h2>
 
                         <p>
-                            Manage your library
-                            collection
+                            Manage your library collection
                         </p>
 
                     </div>
 
                 </div>
-
 
                 {books.length === 0 ? (
 
@@ -552,8 +432,7 @@ function Book() {
                         </h3>
 
                         <p>
-                            Add your first book
-                            using the form above.
+                            Add your first book using the form above.
                         </p>
 
                     </div>
@@ -571,29 +450,15 @@ function Book() {
 
                                 <div className="book-image-container">
 
-                                    {book.image ? (
-
-                                        <img
-                                            src={
-                                                book.image.startsWith(
-                                                    'http'
-                                                )
-                                                    ? book.image
-                                                    : `https://library-management-system-3u0g.onrender.com${book.image}`
-                                            }
-                                            alt={
-                                                book.title
-                                            }
-                                            className="book-image"
-                                        />
-
-                                    ) : (
-
-                                        <div className="no-image">
-                                            <img src="/images/books.png" alt="" />
-                                        </div>
-
-                                    )}
+                                    <img
+                                        src={getImageUrl(book.image)}
+                                        alt={book.title}
+                                        className="book-image"
+                                        onError={(e) => {
+                                            e.currentTarget.onerror = null;
+                                            e.currentTarget.src = '/images/books.png';
+                                        }}
+                                    />
 
                                 </div>
 
@@ -611,37 +476,25 @@ function Book() {
                                         {book.category}
                                     </span>
 
-
                                     <div className="book-info">
 
                                         <p>
-                                            <strong>
-                                                Quantity:
-                                            </strong>{' '}
+                                            <strong>Quantity:</strong>{' '}
                                             {book.quantity}
                                         </p>
 
                                         <p>
-                                            <strong>
-                                                Available:
-                                            </strong>{' '}
+                                            <strong>Available:</strong>{' '}
                                             {book.availableQuantity}
                                         </p>
 
                                     </div>
 
-
                                     <button
                                         className="delete-btn"
-                                        onClick={() =>
-                                            deleteBook(
-                                                book._id
-                                            )
-                                        }
+                                        onClick={() => deleteBook(book._id)}
                                     >
-
-                                         Delete Book
-
+                                        Delete Book
                                     </button>
 
                                 </div>
@@ -655,12 +508,13 @@ function Book() {
                 )}
 
             </div>
+
             <button
-    onClick={() => navigate('/addash')}
-    className="back-home-btn"
->
-    ← 
-</button>
+                onClick={() => navigate('/addash')}
+                className="back-home-btn"
+            >
+                ←
+            </button>
 
         </div>
     );
